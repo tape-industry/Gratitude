@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "id": "violet",
+      "name": "L’Originale — Violet",
+      "colorName": "Violet Profond",
+      "hex": "#6E1E56",
+      "price": 165,
+      "image": "IMG_0326.png",
+      "desc": "Daim violet intense, surpiqûres contrastées noires."
+    },
+    {
+      "id": "kaki",
+      "name": "L’Originale — Kaki",
+      "colorName": "Olive / Kaki",
+      "hex": "#7A7359",
+      "price": 165,
+      "image": "IMG_0334.png",
+      "desc": "Daim olive doux, allure utilitaire et raffinée."
+    },
+    {
+      "id": "marron",
+      "name": "L’Originale — Marron",
+      "colorName": "Marron / Cuir",
+      "hex": "#5A1D21",
+      "price": 165,
+      "image": "IMG_0333.png",
+      "desc": "Édition chaleureuse en daim marron profond."
+    },
+    {
+      "id": "noir",
+      "name": "L’Originale — Noir",
+      "colorName": "Noir Absolu",
+      "hex": "#181818",
+      "price": 165,
+      "image": "IMG_0329.png",
+      "desc": "Monochrome intemporel, cuir lisse et daim noir."
+    }
+  ]
+}
