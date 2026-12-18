@@ -56,10 +56,10 @@
         <div class="grid md:grid-cols-12 gap-12 items-center">
             <div class="md:col-span-5 space-y-6">
                 <p class="text-xs uppercase tracking-[0.2em] text-neutral-500 font-medium">Nouvelle Édition — 2026</p>
-                <h1 class="font-serif text-5xl md:text-6xl leading-[1.1] tracking-tight">
+                <h1 id="hero-title" class="font-serif text-5xl md:text-6xl leading-[1.1] tracking-tight">
                     La silhouette <span class="italic">derbies</span>, réinventée.
                 </h1>
-                <p class="text-neutral-600 text-base leading-relaxed max-w-md">
+                <p id="hero-text" class="text-neutral-600 text-base leading-relaxed max-w-md">
                     Conçues en daim velours déperlant avec col en cuir lisse et semelle crantée épaisse. Quatre teintes exclusives, pensées pour durer.
                 </p>
                 <div class="pt-4">
@@ -70,7 +70,7 @@
             </div>
             <div class="md:col-span-7">
                 <div class="overflow-hidden bg-brand-stone aspect-[4/3]">
-                    <img src="IMG_0318.png" alt="Les quatre coloris de la bottine Gratitude" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                    <img id="hero-image" src="IMG_0318.png" alt="Les quatre coloris de la bottine Gratitude" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                 </div>
             </div>
         </div>
@@ -117,7 +117,7 @@
             <div class="font-serif text-xl text-white tracking-tight">GRATITUDE<span class="font-light italic">.</span></div>
             <p>© 2026 Gratitude. Tous droits réservés.</p>
             <div class="flex space-x-6">
-                <a href="mailto:contact@votre-boutique.fr" class="hover:text-white transition-colors">Contact</a>
+                <a id="footer-email" href="mailto:contact@votre-boutique.fr" class="hover:text-white transition-colors">Contact</a>
                 <a href="#" class="hover:text-white transition-colors">CGV</a>
                 <a href="#" class="hover:text-white transition-colors">Instagram</a>
             </div>
@@ -149,8 +149,7 @@
     </aside>
 
     <script>
-        // Catalogue des 4 coloris (modifiez les prix ou les liens de paiement Stripe ici)
-        const products = [
+        const fallbackProducts = [
             {
                 id: 'violet',
                 name: 'L’Originale — Violet',
@@ -194,35 +193,100 @@
         ];
 
         const sizes = [38, 39, 40, 41, 42, 43, 44, 45];
+        let products = [...fallbackProducts];
+        let siteSettings = {
+            heroTitle: 'La silhouette derbies, réinventée.',
+            heroText: 'Conçues en daim velours déperlant avec col en cuir lisse et semelle crantée épaisse. Quatre teintes exclusives, pensées pour durer.',
+            heroImage: 'IMG_0318.png',
+            orderEmail: 'contact@votre-boutique.fr'
+        };
         let cart = [];
 
-        // Affichage des produits
         const grid = document.getElementById('products-grid');
-        grid.innerHTML = products.map(p => `
-            <article class="group flex flex-col">
-                <div class="relative overflow-hidden bg-brand-stone aspect-[4/5] mb-4">
-                    <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover ${p.position} group-hover:scale-105 transition-transform duration-500">
-                    <span class="absolute top-3 left-3 w-4 h-4 rounded-full border border-white/60 shadow-sm" style="background-color: ${p.hex}" title="${p.colorName}"></span>
-                </div>
-                <div class="flex justify-between items-start mb-1">
-                    <h3 class="font-serif text-lg">${p.name}</h3>
-                    <span class="font-medium text-sm">${p.price} €</span>
-                </div>
-                <p class="text-xs text-neutral-500 mb-4 flex-1">${p.desc}</p>
-                
-                <div class="space-y-3 mt-auto">
-                    <div>
-                        <label for="size-${p.id}" class="sr-only">Pointure</label>
-                        <select id="size-${p.id}" class="w-full border border-brand-stone bg-brand-cream px-3 py-2.5 text-sm focus:outline-none focus:border-brand-dark">
-                            ${sizes.map(s => `<option value="${s}" ${s === 42 ? 'selected' : ''}>Pointure EU ${s}</option>`).join('')}
-                        </select>
+
+        function normalizeMediaPath(path) {
+            if (!path) return 'IMG_0318.png';
+            if (path.startsWith('http') || path.startsWith('/')) return path;
+            return path.replace(/^\.\//, '');
+        }
+
+        function applySiteSettings() {
+            const heroTitle = document.getElementById('hero-title');
+            const heroText = document.getElementById('hero-text');
+            const heroImg = document.getElementById('hero-image');
+            const footerEmail = document.getElementById('footer-email');
+
+            if (heroTitle && siteSettings.heroTitle) {
+                heroTitle.textContent = siteSettings.heroTitle;
+            }
+            if (heroText && siteSettings.heroText) {
+                heroText.textContent = siteSettings.heroText;
+            }
+            if (heroImg && siteSettings.heroImage) {
+                heroImg.src = normalizeMediaPath(siteSettings.heroImage);
+            }
+            if (footerEmail && siteSettings.orderEmail) {
+                footerEmail.href = `mailto:${siteSettings.orderEmail}`;
+            }
+        }
+
+        function renderProducts() {
+            grid.innerHTML = products.map(p => `
+                <article class="group flex flex-col">
+                    <div class="relative overflow-hidden bg-brand-stone aspect-[4/5] mb-4">
+                        <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover ${p.position} group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 w-4 h-4 rounded-full border border-white/60 shadow-sm" style="background-color: ${p.hex}" title="${p.colorName}"></span>
                     </div>
-                    <button onclick="addToCart('${p.id}')" class="w-full border border-brand-dark text-brand-dark hover:bg-brand-dark hover:text-white py-3 text-xs uppercase tracking-widest font-medium transition-colors">
-                        Ajouter au panier
-                    </button>
-                </div>
-            </article>
-        `).join('');
+                    <div class="flex justify-between items-start mb-1">
+                        <h3 class="font-serif text-lg">${p.name}</h3>
+                        <span class="font-medium text-sm">${p.price} €</span>
+                    </div>
+                    <p class="text-xs text-neutral-500 mb-4 flex-1">${p.desc}</p>
+                    
+                    <div class="space-y-3 mt-auto">
+                        <div>
+                            <label for="size-${p.id}" class="sr-only">Pointure</label>
+                            <select id="size-${p.id}" class="w-full border border-brand-stone bg-brand-cream px-3 py-2.5 text-sm focus:outline-none focus:border-brand-dark">
+                                ${sizes.map(s => `<option value="${s}" ${s === 42 ? 'selected' : ''}>Pointure EU ${s}</option>`).join('')}
+                            </select>
+                        </div>
+                        <button onclick="addToCart('${p.id}')" class="w-full border border-brand-dark text-brand-dark hover:bg-brand-dark hover:text-white py-3 text-xs uppercase tracking-widest font-medium transition-colors">
+                            Ajouter au panier
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        async function initStore() {
+            try {
+                const [siteRes, prodRes] = await Promise.all([
+                    fetch('./data/site.json', { cache: 'no-store' }),
+                    fetch('./data/products.json', { cache: 'no-store' })
+                ]);
+
+                if (siteRes.ok) {
+                    const loadedSite = await siteRes.json();
+                    siteSettings = { ...siteSettings, ...loadedSite };
+                }
+
+                if (prodRes.ok) {
+                    const loadedProducts = await prodRes.json();
+                    if (Array.isArray(loadedProducts.items) && loadedProducts.items.length > 0) {
+                        products = loadedProducts.items.map(p => ({
+                            ...p,
+                            image: normalizeMediaPath(p.image),
+                            position: p.position || 'object-center'
+                        }));
+                    }
+                }
+            } catch (e) {
+                console.warn('Chargement JSON impossible, utilisation des valeurs par défaut.', e);
+            }
+
+            applySiteSettings();
+            renderProducts();
+        }
 
         function toggleCart() {
             const drawer = document.getElementById('cart-drawer');
@@ -239,6 +303,7 @@
 
         function addToCart(productId) {
             const product = products.find(p => p.id === productId);
+            if (!product) return;
             const size = document.getElementById(`size-${productId}`).value;
             const existing = cart.find(item => item.id === productId && item.size === size);
 
@@ -293,8 +358,11 @@
             if (cart.length === 0) return;
             const summary = cart.map(i => `- ${i.name} (Pointure ${i.size}) x${i.qty}`).join('%0D%0A');
             const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-            window.location.href = `mailto:contact@votre-boutique.fr?subject=Nouvelle commande Gratitude&body=Bonjour,%0D%0AJe souhaite commander :%0D%0A${summary}%0D%0A%0D%0ATotal : ${total} €`;
+            const recipient = siteSettings.orderEmail || 'contact@votre-boutique.fr';
+            window.location.href = `mailto:${recipient}?subject=Nouvelle commande Gratitude&body=Bonjour,%0D%0AJe souhaite commander :%0D%0A${summary}%0D%0A%0D%0ATotal : ${total} €`;
         }
+
+        initStore();
     </script>
 </body>
 </html>
