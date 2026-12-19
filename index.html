@@ -204,10 +204,14 @@
 
         const grid = document.getElementById('products-grid');
 
+        // Normalise automatiquement les chemins d'images (racine, sous-dossier GitHub Pages ou URL externe)
         function normalizeMediaPath(path) {
             if (!path) return 'IMG_0318.png';
-            if (path.startsWith('http') || path.startsWith('/')) return path;
-            return path.replace(/^\.\//, '');
+            const clean = path.trim();
+            if (clean.startsWith('http://') || clean.startsWith('https://') || clean.startsWith('data:')) {
+                return clean;
+            }
+            return clean.replace(/^(\.\/|\/)+/, '');
         }
 
         function applySiteSettings() {
@@ -261,8 +265,8 @@
         async function initStore() {
             try {
                 const [siteRes, prodRes] = await Promise.all([
-                    fetch('./data/site.json', { cache: 'no-store' }),
-                    fetch('./data/products.json', { cache: 'no-store' })
+                    fetch('data/site.json', { cache: 'no-store' }),
+                    fetch('data/products.json', { cache: 'no-store' })
                 ]);
 
                 if (siteRes.ok) {
