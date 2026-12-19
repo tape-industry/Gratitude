@@ -15,7 +15,7 @@
       "colorName": "Olive / Kaki",
       "hex": "#7A7359",
       "price": 165,
-      "image": "IMG_0334.png",
+      "image": "/images/uploads/EA55B930-5481-4DEC-B38D-FABBD792BE72.jpeg",
       "desc": "Daim olive doux, allure utilitaire et raffinée."
     },
     {
@@ -24,7 +24,7 @@
       "colorName": "Marron / Cuir",
       "hex": "#5A1D21",
       "price": 165,
-      "image": "IMG_0333.png",
+      "image": "/images/uploads/6EEEEB39-2487-48BD-A199-F04294C6D64D.jpeg",
       "desc": "Édition chaleureuse en daim marron profond."
     },
     {
@@ -33,7 +33,7 @@
       "colorName": "Noir Absolu",
       "hex": "#181818",
       "price": 165,
-      "image": "IMG_0329.png",
+      "image": "/images/uploads/1CEB739A-90FB-452A-90C9-48BFCB183792.jpeg",
       "desc": "Monochrome intemporel, cuir lisse et daim noir."
     }
   ]
