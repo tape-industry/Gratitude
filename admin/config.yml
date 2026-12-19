@@ -2,42 +2,38 @@ backend:
   name: github
   repo: tape-industry/Gratitude
   branch: main
-  # Pour se connecter sans token manuel depuis le navigateur, ajoutez ici
-  # l'URL de votre petit proxy OAuth gratuit (ex. Cloudflare Worker) :
-  # base_url: https://votre-auth-proxy.workers.dev
 
-media_folder: "images"
-public_folder: "images"
-locale: "fr"
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
 
 collections:
   - name: "settings"
-    label: "Réglages du site"
+    label: "Paramètres du site"
     files:
       - name: "site"
-        label: "Page d'accueil"
+        label: "Accueil & Contact"
         file: "data/site.json"
         fields:
-          - { label: "Titre principal", name: "heroTitle", widget: "string" }
-          - { label: "Texte hero", name: "heroText", widget: "text" }
-          - { label: "Photo principale", name: "heroImage", widget: "image" }
-          - { label: "E-mail de commande", name: "orderEmail", widget: "string" }
+          - { label: "Titre principal (Hero)", name: "heroTitle", widget: "string" }
+          - { label: "Texte d'introduction", name: "heroText", widget: "text" }
+          - { label: "Image principale (Hero)", name: "heroImage", widget: "image" }
+          - { label: "E-mail des commandes", name: "orderEmail", widget: "string" }
 
-  - name: "catalog"
+  - name: "products"
     label: "Catalogue"
     files:
-      - name: "products"
-        label: "Coloris à la vente"
+      - name: "items"
+        label: "Produits"
         file: "data/products.json"
         fields:
-          - label: "Chaussures"
+          - label: "Liste des modèles"
             name: "items"
             widget: "list"
             fields:
-              - { label: "ID", name: "id", widget: "string" }
-              - { label: "Nom", name: "name", widget: "string" }
-              - { label: "Nom du coloris", name: "colorName", widget: "string" }
-              - { label: "Couleur HEX", name: "hex", widget: "string", default: "#181818" }
-              - { label: "Prix (€)", name: "price", widget: "number", value_type: "float" }
-              - { label: "Photo", name: "image", widget: "image" }
+              - { label: "ID unique (ex: violet)", name: "id", widget: "string" }
+              - { label: "Nom du modèle", name: "name", widget: "string" }
+              - { label: "Nom de la couleur", name: "colorName", widget: "string" }
+              - { label: "Code couleur (hex)", name: "hex", widget: "string" }
+              - { label: "Prix (€)", name: "price", widget: "number", value_type: "int" }
+              - { label: "Image", name: "image", widget: "image" }
               - { label: "Description", name: "desc", widget: "text" }
